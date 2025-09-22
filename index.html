@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flores Amarillas para Kiara</title>
+  <style>
+    :root{--bg:#FFF8E5;--accent:#F6C34D;--text:#222}
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#fff 0%,#FFF8E5 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:var(--text)}
+    .card{width:900px;max-width:100%;background:white;border-radius:18px;box-shadow:0 10px 30px rgba(20,20,40,0.08);overflow:hidden;display:grid;grid-template-columns:1fr 420px}
+    .left{padding:36px}
+    h1{margin:0;font-size:28px;color:var(--text)}
+    p.lead{margin:8px 0 20px;color:#555}
+    .btn-row{margin-top:16px;display:flex;gap:10px;align-items:center}
+    button{background:var(--accent);border:none;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    button.secondary{background:transparent;border:1px solid #eee}
+    .right{background:linear-gradient(180deg,#FFF2C7 0%,#FFF7E0 100%);display:flex;align-items:center;justify-content:center;padding:18px}
+    .stage{width:330px;height:420px;position:relative}
+    .bouquet{position:absolute;left:40px;bottom:40px;transform-origin:bottom center;transition:transform 800ms cubic-bezier(.18,.84,.3,1),left 800ms}
+    .bouquet.fly{transform:translateX(260px) translateY(-70px) scale(.95) rotate(-6deg)}
+    .card-message{position:absolute;right:12px;top:40px;width:260px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,0.08);opacity:0;transform:translateY(20px);transition:all 500ms}
+    .card-message.show{opacity:1;transform:translateY(0)}
+    .flower svg{width:140px;height:auto;display:block}
+    .footer-note{font-size:13px;color:#666;margin-top:10px}
+    .credit{font-size:12px;color:#999;margin-top:12px}
+    @media (max-width:880px){.card{grid-template-columns:1fr}.right{order:-1;padding:14px}.stage{margin:0 auto}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <h1>🌼 Para Kiara 🌼</h1>
+      <p class="lead">Un detalle especial por el Día de las flores amarillas 💛</p>
+
+      <div class="btn-row">
+        <button id="giveBtn">Regalar flores</button>
+        <button id="resetBtn" class="secondary">Reiniciar</button>
+      </div>
+
+      <p class="footer-note">Hecho con cariño por tu mejor amigo Sebastián 💛</p>
+    </div>
+
+    <div class="right">
+      <div class="stage" aria-hidden="false">
+        <div class="bouquet" id="bouquet">
+          <!-- Flores amarillas -->
+          <div class="flower">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#FFD85A"/>
+                  <stop offset="1" stop-color="#FFC93D"/>
+                </linearGradient>
+              </defs>
+
+              <g transform="translate(100,120)">
+                <path d="M-10 0 C -30 -20, -30 -60, -8 -90" stroke="#6AA84F" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M10 0 C 30 -20, 30 -60, 8 -90" stroke="#6AA84F" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M0 0 L0 20" stroke="#8A5A3C" stroke-width="8" stroke-linecap="round"/>
+              </g>
+
+              <g transform="translate(100,40)">
+                <g>
+                  <circle cx="0" cy="0" r="18" fill="url(#g1)" />
+                  <g fill="url(#g1)">
+                    <ellipse rx="8" ry="18" transform="rotate(30) translate(22,0)" />
+                    <ellipse rx="8" ry="18" transform="rotate(90) translate(22,0)" />
+                    <ellipse rx="8" ry="18" transform="rotate(150) translate(22,0)" />
+                    <ellipse rx="8" ry="18" transform="rotate(-30) translate(-22,0)" />
+                    <ellipse rx="8" ry="18" transform="rotate(-90) translate(-22,0)" />
+                    <ellipse rx="8" ry="18" transform="rotate(-150) translate(-22,0)" />
+                  </g>
+                  <circle cx="0" cy="0" r="6" fill="#D98C00"/>
+                </g>
+              </g>
+
+              <g transform="translate(58,60)">
+                <circle cx="0" cy="0" r="14" fill="url(#g1)" />
+                <circle cx="0" cy="0" r="4" fill="#D98C00"/>
+              </g>
+              <g transform="translate(142,62)">
+                <circle cx="0" cy="0" r="12" fill="url(#g1)" />
+                <circle cx="0" cy="0" r="3.5" fill="#D98C00"/>
+              </g>
+
+              <g transform="translate(0,74)">
+                <path d="M-40 8 C -20 30, 20 30, 40 8" fill="#E86C6C" stroke="#B04141" stroke-width="1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card-message" id="cardMessage">
+          <strong>Para: Kiara</strong>
+          <p style="margin:8px 0 0;line-height:1.25">
+            🌼 Feliz Día de las flores amarillas, Kiara 🌼<br>
+            Gracias por ser mi mejor amiga, por acompañarme siempre y llenar mis días de alegría.  
+            Te mando este detalle con mucho cariño, deseando que tu vida esté llena de luz, sonrisas y momentos hermosos.<br><br>
+            Con aprecio,<br><b>Sebastián 💛</b>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Música de fondo: archivo local -->
+  <audio id="bgMusic" loop>
+    <source src="Floricienta_-_Flores_Amarillas_(mp3.pm).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const giveBtn = document.getElementById('giveBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const bouquet = document.getElementById('bouquet');
+    const cardMessage = document.getElementById('cardMessage');
+    const music = document.getElementById('bgMusic');
+
+    function showGift(){
+      bouquet.classList.remove('fly');
+      cardMessage.classList.remove('show');
+      void bouquet.offsetWidth;
+      setTimeout(()=>{ bouquet.classList.add('fly'); },50);
+      setTimeout(()=>{ cardMessage.classList.add('show')},600);
+
+      // iniciar canción desde 1:50
+      music.currentTime = 110;
+      music.play();
+    }
+
+    function reset(){
+      bouquet.classList.remove('fly');
+      cardMessage.classList.remove('show');
+      music.pause();
+      music.currentTime = 110;
+    }
+
+    giveBtn.addEventListener('click', showGift);
+    resetBtn.addEventListener('click', reset);
+  </script>
+</body>
+</html>
